@@ -7,7 +7,6 @@
 #define MAX_ROTULO 64
 #define MAX_NOME_ROTULO 64
 #define MAX_REGISTRADOR 8
-#define MAX_ERRO 256
 
 // Tipos de instruções aceitas pelo projeto - Registrada por constantes 
 typedef enum {
@@ -30,7 +29,6 @@ typedef struct Instrucao {
     int id;                      // Identificador sequencial (Ex: 1 para I1, 2 para I2)
     int linha_original;          // Número da linha no arquivo .asm
     TipoDeInstrucoes opcode;     // Tipo de operação
-    char mnemonico[5];           // String do mnemônico (add, sub, lw, sw, beq)
     char reg_dst[MAX_REGISTRADOR];             // Registrador de destino (ex: "$t0"), se houver
     char reg_src1[MAX_REGISTRADOR];            // Registrador de origem 1 / base (ex: "$t1" ou "$s0")
     char reg_src2[MAX_REGISTRADOR];            // Registrador de origem 2 (ex: "$t2"), se houver
