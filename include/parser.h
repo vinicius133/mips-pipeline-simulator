@@ -20,7 +20,7 @@ typedef enum {
 
 // Estrutura para mapeamento de Rótulos (Labels)
 typedef struct Rotulo{
-    char nome[MAX_ROTULO];
+    char nomearq[MAX_ROTULO];
     int indice_instrucao; // Índice da instrução de destino
 } Rotulo;
 

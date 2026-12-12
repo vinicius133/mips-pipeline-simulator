@@ -34,16 +34,16 @@ static void converter_maisculo(char *string) {
 }
 
 // Registra um rótulo na estrutura programa
-static int adicionar_rotulo(Programa *programa, const char *nome, int indice_instrucao) {
+static int adicionar_rotulo(Programa *programa, const char *nomearq, int indice_instrucao) {
     // verifica se tem espaço na tabela
     if(programa->total_rotulo >= MAX_ROTULO){
         return 0;
     }
-    // copia nome do rotulo
-    if(strlen(nome) >= MAX_ROTULO){
+    // copia nomearq do rotulo
+    if(strlen(nomearq) >= MAX_ROTULO){
         return 0;
     }
-    strcpy(programa->rotulos[programa->total_rotulo].nome, nome);
+    strcpy(programa->rotulos[programa->total_rotulo].nomearq, nomearq);
     // amazerna indice da instrução
     programa->rotulos[programa->total_rotulo].indice_instrucao = indice_instrucao;
     programa->total_rotulo++;
