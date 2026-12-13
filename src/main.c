@@ -2,12 +2,18 @@
 #include <string.h>
 #include "../include/parser.h"
 #include "../include/relatorio.h"
+#include "../include/simulador.h"
 
 int main(int cont, char *vetorarg[]){   //recebe caminho pelo terminal
 
-    char *nomeasm = "data/exemplo.asm";
-    if (cont>1){    //se digitou algo alem do exec
-         nomeasm = vetorarg[1];  //pega o nome do arquivo
+    char caminho[128];
+    char *nomeasm = caminho;
+
+    if (cont>1){ //se tiver palavra passada no terminal
+        nomeasm = vetorarg[1];
+    } else{     //senão pede o caminho pro usuario
+        printf("Digite o caminho do arquivo asm: ");
+        scanf("%s", caminho);
     }
 
     
@@ -19,7 +25,7 @@ int main(int cont, char *vetorarg[]){   //recebe caminho pelo terminal
     strcpy(resultado.nomearq, nomeasm);
     resultado.totalinst = programa.total_instrucao;
     
-    //parte do jose
+    simular_pipeline(&programa, &resultado);
 
 
     gerar_relatorio(&resultado);
